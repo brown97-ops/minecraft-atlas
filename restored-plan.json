@@ -1,0 +1,193 @@
+{
+  "title": "마인크래프트 테마 아틀라스 — 사진 복원",
+  "version": 3,
+  "zones": [
+    {
+      "id": "rainbow",
+      "name": "무지개 꽃 정원",
+      "icon": "🌈",
+      "color": "#d48ed1",
+      "x": 50,
+      "y": 50,
+      "status": "confirmed",
+      "note": "중앙의 완전 화려한 무지개 꽃 정원. 나무 지형은 남서쪽으로 옮김.",
+      "hidden": false
+    },
+    {
+      "id": "ice",
+      "name": "빙하",
+      "icon": "🧊",
+      "color": "#88b7cb",
+      "x": 50.0,
+      "y": 14.0,
+      "status": "candidate",
+      "note": "설원·빙하 자연 지형. 도시나 건축물을 넣지 않고 눈과 얼음, 산으로 구성.",
+      "hidden": false
+    },
+    {
+      "id": "water",
+      "name": "수중도시",
+      "icon": "🌊",
+      "color": "#80b7bc",
+      "x": 63.777,
+      "y": 16.74,
+      "status": "candidate",
+      "note": "백색 연구도시와 설원을 이어주는 수중도시.",
+      "hidden": false
+    },
+    {
+      "id": "research",
+      "name": "연구실",
+      "icon": "🔬",
+      "color": "#c5d7e2",
+      "x": 75.456,
+      "y": 24.544,
+      "status": "candidate",
+      "note": "북동의 백색 연구도시. 설원 쪽은 수중도시로, 천국 쪽은 하늘섬 느낌의 엔드섬으로 연결.",
+      "hidden": false
+    },
+    {
+      "id": "end",
+      "name": "밝은 엔드",
+      "icon": "🔮",
+      "color": "#b2a0d4",
+      "x": 83.26,
+      "y": 36.223,
+      "status": "candidate",
+      "note": "백색 연구도시와 천국을 잇는 하늘섬 느낌의 엔드섬.",
+      "hidden": false
+    },
+    {
+      "id": "heaven",
+      "name": "천국",
+      "icon": "☁️",
+      "color": "#e8cc86",
+      "x": 86.0,
+      "y": 50.0,
+      "status": "confirmed",
+      "note": "동쪽. 흰 건축물과 구름, 밝고 신성한 분위기.",
+      "hidden": false
+    },
+    {
+      "id": "solar",
+      "name": "솔라펑크",
+      "icon": "🌿",
+      "color": "#8eb892",
+      "x": 83.26,
+      "y": 63.777,
+      "status": "candidate",
+      "note": "천국에서 따뜻한 지역으로 넘어가는 식물과 미래 건축의 구역.",
+      "hidden": false
+    },
+    {
+      "id": "oasis",
+      "name": "오아시스 왕궁",
+      "icon": "🏝️",
+      "color": "#dbb478",
+      "x": 75.456,
+      "y": 75.456,
+      "status": "candidate",
+      "note": "남동쪽. 밝은 사암 왕궁과 수로, 오아시스.",
+      "hidden": false
+    },
+    {
+      "id": "garden",
+      "name": "밝은 정원",
+      "icon": "🌷",
+      "color": "#a4bb7e",
+      "x": 63.777,
+      "y": 83.26,
+      "status": "candidate",
+      "note": "남동~남쪽의 밝고 따뜻한 정원. 중앙 무지개 꽃 정원과 구분해 다듬을 예정.",
+      "hidden": false
+    },
+    {
+      "id": "sun",
+      "name": "태양 신전",
+      "icon": "☀️",
+      "color": "#d68d5e",
+      "x": 50.0,
+      "y": 86.0,
+      "status": "candidate",
+      "note": "남쪽의 뜨거운 테마.",
+      "hidden": false
+    },
+    {
+      "id": "forest",
+      "name": "거목 · 요정 숲",
+      "icon": "🌳",
+      "color": "#709666",
+      "x": 36.223,
+      "y": 83.26,
+      "status": "candidate",
+      "note": "중앙에서 옮긴 나무 지형. 남서쪽 거목과 요정 숲.",
+      "hidden": false
+    },
+    {
+      "id": "steam",
+      "name": "스팀펑크",
+      "icon": "⚙️",
+      "color": "#a47b59",
+      "x": 24.544,
+      "y": 75.456,
+      "status": "candidate",
+      "note": "남서쪽의 증기와 구리빛 기계 도시.",
+      "hidden": false
+    },
+    {
+      "id": "hell",
+      "name": "지옥",
+      "icon": "🔥",
+      "color": "#943b22",
+      "x": 16.74,
+      "y": 63.777,
+      "status": "candidate",
+      "note": "서~남서쪽. 어둡고 뜨거운 지옥 테마.",
+      "hidden": false
+    },
+    {
+      "id": "dark",
+      "name": "어두운 도시",
+      "icon": "🏰",
+      "color": "#78647d",
+      "x": 14.0,
+      "y": 50.0,
+      "status": "candidate",
+      "note": "서쪽의 어두운 도시.",
+      "hidden": false
+    },
+    {
+      "id": "cyber",
+      "name": "사이버펑크",
+      "icon": "🌃",
+      "color": "#7a839c",
+      "x": 16.74,
+      "y": 36.223,
+      "status": "candidate",
+      "note": "서~북서쪽. 차가운 공장과 어두운 도시 사이의 네온 도시.",
+      "hidden": false
+    },
+    {
+      "id": "factory",
+      "name": "차가운 공장",
+      "icon": "🏭",
+      "color": "#536776",
+      "x": 24.544,
+      "y": 24.544,
+      "status": "confirmed",
+      "note": "북서쪽. 어둡고 차가운 공장, 철골과 배관, 푸른 조명.",
+      "hidden": false
+    },
+    {
+      "id": "tundra",
+      "name": "툰드라",
+      "icon": "🌾",
+      "color": "#738b6a",
+      "x": 36.223,
+      "y": 16.74,
+      "status": "candidate",
+      "note": "북~북서쪽. 차가운 공장에서 빙하로 이어지는 툰드라 자연 지형.",
+      "hidden": false
+    }
+  ]
+}
