@@ -1,6 +1,10 @@
 # 마인크래프트 테마 아틀라스
 
-중앙 정원과 둘레 16개 테마의 배치, 이름, 메모를 함께 편집하는 월드 계획표입니다.
+중앙 정원과 둘레 16개 테마의 배치, 이름, 메모와 블록 팔레트·재료 수량을 함께 편집하는 월드 계획표입니다.
+
+**새 재료 관리:** 구역별 블록·색상·목표·확보·부족 수량, 전체 자동 합산, 스택·셜커 환산, 콘크리트·테라코타·유리·염료의 원재료 계산을 지원합니다. 자세한 사용법과 JSON 호환성·동시 편집 처리는 [MATERIALS.md](MATERIALS.md)를 참고하세요.
+
+업데이트 후 공동 편집자도 사이트를 새로고침해야 새 재료 필드를 보존할 수 있습니다.
 HTML/CSS/JavaScript만 사용하며 설치나 빌드 과정이 없습니다.
 
 **사이트 주소:** https://brown97-ops.github.io/minecraft-atlas/ (아래 Pages 설정 후 사용 가능)
@@ -76,7 +80,8 @@ API 한도나 브랜치 보호 규칙으로 저장이 거절되면 화면에 안
 ### 검사
 
 ```sh
-node --test tests/sync-core.test.cjs
+npm test
+# 또는 node --test tests/*.test.cjs
 python tests/shared-storage.py
 ```
 

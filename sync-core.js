@@ -1,7 +1,8 @@
 /* Shared plan validation and three-way merge. No credentials or network access. */
 (function (root) {
   'use strict';
-  const fields = ['name', 'icon', 'color', 'status', 'note', 'hidden', 'position'];
+  const materials = typeof module !== 'undefined' && module.exports ? require('./materials-core.js') : root.AtlasMaterials;
+  const fields = ['name', 'icon', 'color', 'status', 'note', 'hidden', 'position', 'materials'];
   const labels = {name: '테마 이름', icon: '아이콘', color: '대표 색', status: '계획 상태', note: '메모', hidden: '표시 여부', position: '배치', zone: '구역 추가·삭제'};
   const copy = value => value === undefined ? undefined : structuredClone(value);
   const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -16,16 +17,17 @@
   }
 
   function normalizePlan(value) {
+    if (!Array.isArray(value) && value?.version > 4) throw new Error('이 계획은 더 새로운 버전에서 만들어졌어요. 사이트를 새로고침해주세요.');
     const list = Array.isArray(value) ? value : value?.zones;
     if (!Array.isArray(list) || list.length > 100 || !list.every(validZone) || new Set(list.map(n => n.id)).size !== list.length) {
       throw new Error('계획 데이터 형식이 올바르지 않아요.');
     }
     return list.map(n => ({id: n.id, name: n.name, icon: n.icon, color: n.color, x: n.x, y: n.y,
-      status: n.status, note: n.note, hidden: !!n.hidden}));
+      status: n.status, note: n.note, hidden: !!n.hidden, materials: materials.normalizeMaterials(n.materials)}));
   }
 
   function samePlan(a, b) {
-    const sorted = list => normalizePlan(list).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
+    const sorted = list => normalizePlan(list).map(n => ({...n, materials: n.materials.sort((a,b) => a.blockId.localeCompare(b.blockId))})).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
     return equal(sorted(a), sorted(b));
   }
 
@@ -44,6 +46,36 @@
       conflicts.push({key, id, field, label: labels[field], name, local: copy(mine), remote: copy(theirs)});
       return copy(mine);
     }
+    function mergeMaterials(zoneId, zoneName, bs, ls, rs) {
+      const maps = [bs, ls, rs].map(list => new Map(list.map(m => [m.blockId, m])));
+      const result = [];
+      for (const blockId of new Set([...maps[2].keys(), ...maps[1].keys(), ...maps[0].keys()])) {
+        const [b,l,r] = maps.map(map => map.get(blockId));
+        const name = `${zoneName} · ${l?.name || r?.name || b?.name}`;
+        function pick(field, mine, theirs) {
+          const key = JSON.stringify([zoneId, 'materials', blockId, field]);
+          if (choices.get(key) === 'local') return copy(mine);
+          if (choices.get(key) === 'remote') return copy(theirs);
+          const label = {material:'재료 추가·삭제',name:'블록 이름',color:'블록 색상',target:'목표 수량',acquired:'확보 수량'}[field];
+          conflicts.push({key,id:zoneId,blockId,field:field==='material'?'material':'material.'+field,label,name,local:copy(mine),remote:copy(theirs)});
+          return copy(mine);
+        }
+        let next;
+        if (equal(l,r)) next=copy(l);
+        else if (equal(l,b)) next=copy(r);
+        else if (equal(r,b)) next=copy(l);
+        else if (!l || !r) next=pick('material',l,r);
+        else {
+          next={blockId};
+          for (const f of ['name','color','target','acquired']) {
+            const bv=b?.[f],lv=l[f],rv=r[f];
+            next[f]=equal(lv,rv)?copy(lv):equal(lv,bv)?copy(rv):equal(rv,bv)?copy(lv):pick(f,lv,rv);
+          }
+        }
+        if(next)result.push(next);
+      }
+      return materials.normalizeMaterials(result);
+    }
     for (const id of ids) {
       const b = base.get(id), l = local.get(id), r = remote.get(id);
       let result;
@@ -54,6 +86,7 @@
       else {
         result = {id};
         for (const field of fields) {
+          if (field === 'materials') { result.materials = mergeMaterials(id, l.name, b.materials, l.materials, r.materials); continue; }
           const bv = value(b, field), lv = value(l, field), rv = value(r, field);
           const next = equal(lv, rv) ? lv : equal(lv, bv) ? rv : equal(rv, bv) ? lv : choose(id, field, lv, rv, l.name);
           if (field === 'position') Object.assign(result, next);

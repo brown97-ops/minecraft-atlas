@@ -86,7 +86,7 @@
   }
 
   function encodePlan(zones) {
-    const text = JSON.stringify({title: '마인크래프트 테마 아틀라스', version: 3, zones}, null, 2) + '\n';
+    const text = JSON.stringify({title: '마인크래프트 테마 아틀라스', version: 4, zones}, null, 2) + '\n';
     const bytes = new TextEncoder().encode(text);
     return btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
   }
@@ -98,11 +98,16 @@
       throw new Error('공동 계획 파일을 읽을 수 없어요.');
     }
     const bytes = Uint8Array.from(atob(file.content.replace(/\s/g, '')), c => c.charCodeAt(0));
-    return {sha: file.sha, zones: core.normalizePlan(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes)))};
+    const plan = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes));
+    if ((!plan?.version || plan.version < 4) && base.some(z => z.materials.length)) throw new Error('공동 파일이 재료를 지원하지 않는 이전 형식으로 바뀌었어요. 내 재료를 백업하고 공동 파일의 변경 이력을 확인해주세요.');
+    return {sha: file.sha, zones: core.normalizePlan(plan)};
   }
 
   function conflictText(value, field) {
-    if (value === undefined) return '구역 삭제';
+    if (value === undefined) return field.startsWith('material') ? '재료 삭제' : '구역 삭제';
+    if (value === null) return '미정';
+    if (field === 'material') return JSON.stringify(value, null, 2);
+    if (field === 'material.target' || field === 'material.acquired') return value.toLocaleString('ko-KR') + '개';
     if (field === 'zone') return JSON.stringify(value, null, 2);
     if (field === 'position') return `가로 ${value.x.toFixed(2)}% · 세로 ${value.y.toFixed(2)}%`;
     if (field === 'hidden') return value ? '지도에서 숨김' : '지도에 표시';
@@ -175,9 +180,10 @@
   }
 
   async function refresh(interactive = false) {
-    if (busy || drag) return;
+    if (busy || drag || (interactive && window.AtlasMaterialUI && !window.AtlasMaterialUI.canProceed())) return;
     busy = true;
     error = '';
+    if (interactive) lockEditor(true);
     status();
     try {
       const remote = await fetchRemote();
@@ -186,7 +192,7 @@
       const applied = await mergeRemote(remote, interactive);
       if (applied && interactive) toast(dirty() ? '공동 변경을 합쳤어요. 내 수정은 공동 저장을 눌러 공유해주세요.' : '최신 공동 계획을 불러왔어요.');
     } catch (failure) { error = failure.message; }
-    finally { busy = false; status(); }
+    finally { busy = false; if (interactive) lockEditor(false); status(); }
   }
 
   function lockEditor(locked) {
@@ -194,7 +200,7 @@
   }
 
   async function publish() {
-    if (busy) return;
+    if (busy || (window.AtlasMaterialUI && !window.AtlasMaterialUI.canProceed())) return;
     if (!token) { openConnection(); return; }
     busy = true;
     error = '';

@@ -1,6 +1,6 @@
 {
   "title": "마인크래프트 테마 아틀라스",
-  "version": 3,
+  "version": 4,
   "zones": [
     {
       "id": "rainbow",
@@ -11,7 +11,8 @@
       "y": 50.69847391261049,
       "status": "confirmed",
       "note": "중앙의 완전 화려한 무지개 꽃 정원. 나무 지형은 남서쪽으로 옮김.\n가나다라마바사",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "ice",
@@ -22,7 +23,8 @@
       "y": 24.803345128054453,
       "status": "candidate",
       "note": "설원·빙하 자연 지형. 도시나 건축물을 넣지 않고 눈과 얼음, 산으로 구성.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "water",
@@ -33,7 +35,8 @@
       "y": 16.74,
       "status": "candidate",
       "note": "백색 연구도시와 설원을 이어주는 수중도시.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "research",
@@ -44,7 +47,8 @@
       "y": 32.47062721962248,
       "status": "candidate",
       "note": "북동의 백색 연구도시. 설원 쪽은 수중도시로, 천국 쪽은 하늘섬 느낌의 엔드섬으로 연결.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "end",
@@ -55,7 +59,8 @@
       "y": 36.223,
       "status": "candidate",
       "note": "백색 연구도시와 천국을 잇는 하늘섬 느낌의 엔드섬.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "heaven",
@@ -66,7 +71,8 @@
       "y": 51.56645557517866,
       "status": "confirmed",
       "note": "동쪽. 흰 건축물과 구름, 밝고 신성한 분위기.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "solar",
@@ -77,7 +83,8 @@
       "y": 63.777,
       "status": "candidate",
       "note": "천국에서 따뜻한 지역으로 넘어가는 식물과 미래 건축의 구역.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "oasis",
@@ -88,7 +95,8 @@
       "y": 67.76898596894578,
       "status": "candidate",
       "note": "남동쪽. 밝은 사암 왕궁과 수로, 오아시스.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "garden",
@@ -99,7 +107,8 @@
       "y": 83.26,
       "status": "candidate",
       "note": "남동~남쪽의 밝고 따뜻한 정원. 중앙 무지개 꽃 정원과 구분해 다듬을 예정.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "sun",
@@ -110,7 +119,8 @@
       "y": 78.40189653985546,
       "status": "candidate",
       "note": "남쪽의 뜨거운 테마.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "forest",
@@ -121,7 +131,8 @@
       "y": 69.34177205532413,
       "status": "candidate",
       "note": "중앙에서 옮긴 나무 지형. 남서쪽 거목과 요정 숲.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "steam",
@@ -132,7 +143,8 @@
       "y": 82.80318901465921,
       "status": "candidate",
       "note": "남서쪽의 증기와 구리빛 기계 도시.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "hell",
@@ -143,7 +155,8 @@
       "y": 62.8241234127588,
       "status": "candidate",
       "note": "서~남서쪽. 어둡고 뜨거운 지옥 테마.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "dark",
@@ -154,7 +167,8 @@
       "y": 50.192144837805266,
       "status": "candidate",
       "note": "서쪽의 어두운 도시.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "cyber",
@@ -165,7 +179,8 @@
       "y": 36.223,
       "status": "candidate",
       "note": "서~북서쪽. 차가운 공장과 어두운 도시 사이의 네온 도시.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "factory",
@@ -176,7 +191,8 @@
       "y": 31.096293304343437,
       "status": "confirmed",
       "note": "북서쪽. 어둡고 차가운 공장, 철골과 배관, 푸른 조명.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     },
     {
       "id": "tundra",
@@ -187,7 +203,8 @@
       "y": 16.74,
       "status": "candidate",
       "note": "북~북서쪽. 차가운 공장에서 빙하로 이어지는 툰드라 자연 지형.",
-      "hidden": false
+      "hidden": false,
+      "materials": []
     }
   ]
 }
